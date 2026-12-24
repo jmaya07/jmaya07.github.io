@@ -1,247 +1,97 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mapher Game - Fusiona Animales y Escala en la Clasificación</title>
-    <link rel="icon" href="../../img/logo-mapher-icon.png" type="image/png">
-    <meta name="google-site-verification" content="RrQZpBTS6uzT_jDWV3nZODoAc1wIppRBzItJs4MBcRA" />
-
-    <meta name="description" content="Descubre Mapher Game, el emocionante juego de puzzle y estrategia de Joyago Games donde fusionas animales y compites en clasificaciones globales. ¡Próximamente en Google Play Store!">
-    <meta name="keywords" content="Mapher Game, juegos de fusionar, juego de animales, puzzle, estrategia, juegos móviles, Google Play, Joyago Games, entretenimiento, juego divertido">
-    <meta name="author" content="Joyago Games">
-    <meta name="robots" content="index, follow">
-
-    <meta property="og:title" content="Mapher Game - Fusiona y Compite">
-    <meta property="og:description" content="Mapher Game es un juego de puzzle donde fusionarás adorables animales para desbloquear nuevas especies y ascender en las clasificaciones globales. ¡La diversión y la estrategia te esperan!">
-    <meta property="og:image" content="https://www.joyagogames.com/img/logo_mapher_actualizado.png"> <meta property="og:url" content="https://www.joyagogames.com/web/mapher_game/index.html"> <meta property="og:type" content="game"> <meta property="og:locale" content="es_ES">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@JoyagoGames">
-    <meta name="twitter:creator" content="@JoyagoGames">
-    <meta name="twitter:title" content="Mapher Game - Fusiona y Compite">
-    <meta name="twitter:description" content="Mapher Game es un juego de puzzle donde fusionarás adorables animales para desbloquear nuevas especies y ascender en las clasificaciones globales. ¡La diversión y la estrategia te esperan!">
-    <meta name="twitter:image" content="https://www.joyagogames.com/img/logo_mapher_actualizado.png">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-image: url("img/BG.png");
-            background-repeat: no-repeat;
-            background-size: cover;
-            color: #333;
-        }
-        header {
-            background-color: #2c3e502a;
-            color: #2c3e50;
-            padding: 20px;
-            text-align: center;
-            position: block;
-            top: 0;
-            z-index: 1000;
-            backdrop-filter: blur(20px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-        header h1 {
-            margin: 0;
-            font-size: 3rem;
-        }
-        header p {
-            margin: 5px 0 0;
-            font-size: 1.2rem;
-        }
-        nav {
-            margin-top: 20px;
-        }
-        nav ul {
-            list-style: none;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-        }
-        nav ul li {
-            display: inline;
-        }
-        nav ul li a {
-            text-decoration: underline;
-            color: #074d57;
-            font-size: 1.2rem;
-            transition: color 0.3s;
-            padding: 5px;
-            border: 1px solid transparent;
-            border-radius: 5px;
-        }
-        nav ul li a:hover {
-            color: #508b44;
-            background-color: rgba(145, 145, 145, 0.164);
-        }
-        .container {
-            max-width: 1000px;
-            margin: 20px auto;
-            padding: 20px;
-            background-color: #ffffff;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-        .container h2 {
-            color: #2c3e50;
-            margin-top: 20px;
-            font-size: 2rem;
-        }
-        ul {
-            margin: 15px 0;
-            padding-left: 20px;
-        }
-        ul li {
-            margin-bottom: 10px;
-            line-height: 1.6;
-        }
-        a {
-            color: #3498db;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-        .gallery img {
-            width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            cursor: pointer;
-        }
-        .gallery img:hover {
-            transform: scale(1.1);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
-        }
-        footer {
-            text-align: center;
-            padding: 20px;
-            background-color: #2c3e502a;
-            color: #2c3e50;
-            margin-top: 30px;
-            backdrop-filter: blur(20px);
-            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
-        }
-        footer a {
-            color: #1d557a;
-        }
-        /* Modal styles */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.8);
-            justify-content: center;
-            align-items: center;
-        }
-        .modal img {
-            max-width: 90%;
-            max-height: 90%;
-            border-radius: 10px;
-        }
-        .modal-close {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            font-size: 2rem;
-            color: white;
-            cursor: pointer;
-        }
-        #instagramft:hover {
-            color: #c284bd;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapher Game: fusiona animales y encadena combos</title>
+  <meta name="description" content="Junta animales iguales, encadena combos y compite en la clasificación mundial. Juego gratis para Android y para PC con Google Play Games.">
+  <meta name="google-site-verification" content="RrQZpBTS6uzT_jDWV3nZODoAc1wIppRBzItJs4MBcRA">
+  <link rel="canonical" href="https://joyagogames.com/web/mapher_game/mapher_game.html">
+  <link rel="icon" href="../../img/logo-mapher-icon.png" type="image/png">
+  <meta name="author" content="Joyago Games">
+  <meta name="theme-color" content="#c9813f">
+  <meta property="og:title" content="Mapher Game: fusiona animales y encadena combos">
+  <meta property="og:description" content="Junta animales iguales, encadena combos y compite en la clasificación mundial. Juego gratis para Android y para PC con Google Play Games.">
+  <meta property="og:image" content="https://joyagogames.com/img/compartir.jpg">
+  <meta property="og:url" content="https://joyagogames.com/web/mapher_game/mapher_game.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../css/estilo.css">
+  <script src="../../js/web.js"></script>
 </head>
 <body>
-    <header>
-        <img src="../../img/logo_mapher_actualizado.png" alt="Mapher Game Logo" style="width: 300px; height: auto;">
-        <p><strong>Donde la Diversión se Encuentra con la Estrategia</strong></p>
-        <nav>
-            <ul>
-                <li><a href="../../index.html">Joyago Games</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <div class="container">
-        <h2 id="sobre">Bienvenido a Mapher Game</h2>
-        <p>Mapher Game es un emocionante juego donde fusionas animales y compites globalmente en una divertida aventura estratégica.</p>
-        <ul>
-            <li><strong>Link de Descarga:</strong><a href="https://play.google.com/store/apps/details?id=com.joyagogames.maphergame.v2&hl=es_419"> Descarga Mapher Game</a></li>
-        </ul>
-        <h2>Sobre el juego</h2>
-        <ul>
-            <li><strong>Nombre:</strong> Mapher Game</li>
-            <li><strong>Género:</strong> Puzzle y estrategia</li>
-            <li><strong>Características:</strong>
-                <ul>
-                    <li>Fusiona fichas de animales para desbloquear nuevas especies.</li>
-                    <li>Compite en las clasificaciones globales.</li>
-                    <li>En un futuro podrás desbloquear otros tipos de fichas.</li>
-                </ul>
-            </li>
-            <li><strong>Plataformas Disponibles:</strong> Google Play Store</li>
-        </ul>
-
-        <h2 id="galeria">Galería</h2>
-        <div class="gallery">
-            <img src="img/Bienvenida.png" alt="Captura de pantalla 1">
-            <img src="img/Diviertete.png" alt="Captura de pantalla 2">
-            <img src="img/Combina.png" alt="Captura de pantalla 3">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <div class="ancho">
+      <a class="marca" href="../../index.html"><img src="../../img/v2/joyago.webp" alt="" width="42" height="42"><span>Joyago Games</span></a>
+      <nav aria-label="Principal"><a href="../../index.html">Inicio</a><a href="../../web/mapher_game/mapher_game.html" aria-current=page>Mapher Game</a><a href="../../index.html#contacto">Contacto</a></nav>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="portada">
+      <div class="ancho">
+        <h1 class="solo-lector">Mapher Game</h1>
+        <img class="logo fuera-navidad" src="../../img/v2/logo_mapher.webp" alt="" width="1000" height="297">
+        <img class="logo en-navidad" src="../../img/v2/logo_mapher_navidad.webp" alt="" width="1200" height="426">
+        <p class="lema" style="margin-top:1.4rem">Junta dos animales iguales y mira cómo crecen. Fácil de aprender, difícil de soltar.</p>
+        <div class="botones"><a class="insignia" href="https://play.google.com/store/apps/details?id=com.joyagogames.maphergame.v2"><img src="../../img/v2/google_play.webp" alt="Disponible en Google Play" width="646" height="250"></a></div>
+      </div>
+      <div class="fila-animales" aria-hidden="true"><img src="../../img/v2/a_pig.webp" alt="" width="128" height="128"><img src="../../img/v2/a_panda.webp" alt="" width="128" height="128"><img src="../../img/v2/a_penguin.webp" alt="" width="128" height="128"><img src="../../img/v2/a_giraffe.webp" alt="" width="128" height="128"><img src="../../img/v2/a_elephant.webp" alt="" width="128" height="128"><img src="../../img/v2/a_parrot.webp" alt="" width="128" height="128"><img src="../../img/v2/a_rabbit.webp" alt="" width="128" height="128"><img src="../../img/v2/a_monkey.webp" alt="" width="128" height="128"></div>
+    </section>
+    <section class="banda rojo">
+      <div class="ancho pareja">
+        <div>
+          <h2>La 2.0 llega esta Navidad</h2>
+          <p>Es la actualización más grande del juego: aspecto nuevo, modos nuevos y un pack navideño de regalo.</p>
+          <p>Todo tu progreso se podrá guardar en la nube con Google Play Juegos, y el juego hablará español, inglés, portugués y francés.</p>
         </div>
-
-        <h2>Política de privacidad</h2>
-        <p>Consulta nuestra política de privacidad aquí: <a href="https://joyagogames.com/web/mapher_game/politicas_de_privacidad.html" target="_blank">Política de privacidad</a></p>
-
-        <h2 id="contacto">Contacto</h2>
-        <p>Para consultas o asistencias, escríbenos a: <a href="mailto:joyagogames.info@gmail.com">joyagogames.info@gmail.com</a></p>
+        <img class="captura" src="../../img/v2/c_navidad.webp" alt="Partida con el pack de Navidad: los animales son bolas de árbol" width="1280" height="720">
+      </div>
+    </section>
+    <section class="banda crema">
+      <div class="ancho">
+        <h2 class="centro">Más formas de jugar</h2>
+        <ul class="cosas"><li><img src="../../img/v2/m_crono.webp" alt="" width="72" height="72"><h3>Contrarreloj</h3><p>Dos minutos para sumar todo lo que puedas.</p></li><li><img src="../../img/v2/m_diario.webp" alt="" width="72" height="72"><h3>Reto diario</h3><p>Cada día, los mismos animales para todo el mundo y un objetivo distinto.</p></li><li><img src="../../img/v2/m_premios.webp" alt="" width="72" height="72"><h3>Premios y misiones</h3><p>Un regalo por entrar cada día y tres misiones para ganar monedas.</p></li><li><img src="../../img/v2/m_coleccion.webp" alt="" width="72" height="72"><h3>Colección</h3><p>Un álbum con cada animal que consigues y sus medallas.</p></li></ul>
+      </div>
+    </section>
+    <section class="banda azul">
+      <div class="ancho">
+        <div class="centro"><h2>Cada pack, un mundo</h2>
+        <p class="entrada">Cambian los animales, el escenario, los sonidos y hasta los combos. El de Navidad es un regalo y los demás se consiguen con las monedas que ganas jugando.</p></div>
+        <ul class="packs"><li><button type="button"><img src="../../img/v2/c_clasica.webp" alt="Partida con el pack Clásico" width="1280" height="720" loading="lazy"><span>Clásico</span></button></li><li><button type="button"><img src="../../img/v2/c_navidad.webp" alt="Partida con el pack Navidad" width="1280" height="720" loading="lazy"><span>Navidad</span></button></li><li><button type="button"><img src="../../img/v2/c_neon.webp" alt="Partida con el pack Neón" width="1280" height="720" loading="lazy"><span>Neón</span></button></li><li><button type="button"><img src="../../img/v2/c_gominola.webp" alt="Partida con el pack Gominola" width="1280" height="720" loading="lazy"><span>Gominola</span></button></li><li><button type="button"><img src="../../img/v2/c_galleta.webp" alt="Partida con el pack Galleta" width="1280" height="720" loading="lazy"><span>Galleta</span></button></li><li><button type="button"><img src="../../img/v2/c_pixel.webp" alt="Partida con el pack Pixel" width="1280" height="720" loading="lazy"><span>Pixel</span></button></li><li><button type="button"><img src="../../img/v2/c_peluche.webp" alt="Partida con el pack Peluche" width="1280" height="720" loading="lazy"><span>Peluche</span></button></li><li><button type="button"><img src="../../img/v2/c_papel.webp" alt="Partida con el pack Papel" width="1280" height="720" loading="lazy"><span>Papel</span></button></li></ul>
+      </div>
+    </section>
+    <section class="banda verde">
+      <div class="ancho pareja alreves">
+        <div>
+          <h2>Compite con todo el mundo</h2>
+          <p>Entra con Google Play Juegos para subir tu récord a la clasificación mundial y desbloquear logros. Si prefieres jugar por tu cuenta, no hace falta.</p>
+          <p>Es gratis e incluye anuncios. Se juega en Android y también en PC, con Google Play Games.</p>
+          <div class="botones" style="justify-content:flex-start"><a class="insignia" href="https://play.google.com/store/apps/details?id=com.joyagogames.maphergame.v2"><img src="../../img/v2/google_play.webp" alt="Disponible en Google Play" width="646" height="250"></a></div>
+        </div>
+        <img class="captura" src="../../img/v2/c_crono.webp" alt="Partida en modo contrarreloj" width="1280" height="720" loading="lazy">
+      </div>
+    </section>
+    <section class="banda crema centro">
+      <div class="ancho">
+        <h2>¿Necesitas ayuda?</h2>
+        <p class="entrada">Escríbenos a <a href="mailto:joyagogames.info@gmail.com">joyagogames.info@gmail.com</a>. También puedes leer la <a href="politicas_de_privacidad.html">política de privacidad</a> o ver <a href="eliminar_cuenta_datos.html">cómo eliminar tus datos</a>.</p>
+      </div>
+    </section>
+    <dialog aria-label="Captura ampliada"><img src="../../img/v2/c_clasica.webp" alt=""><button type="button" aria-label="Cerrar">×</button></dialog>
+  </main>
+  <footer class="pie">
+    <div class="ancho">
+      <ul>
+        <li><a href="https://www.instagram.com/joyagogames/">Instagram</a></li>
+        <li><a href="https://www.youtube.com/@joyagogames">YouTube</a></li>
+        <li><a href="../../politicas_de_privacidad_joyagogames.html">Privacidad de la web</a></li>
+        <li><a href="../../web/mapher_game/politicas_de_privacidad.html">Privacidad de Mapher Game</a></li>
+        <li><a href="../../web/mapher_game/eliminar_cuenta_datos.html">Eliminar mis datos</a></li>
+      </ul>
+      <p>© 2025-2026 Joyago Games. Google Play y el logotipo de Google Play son marcas de Google LLC.</p>
     </div>
-
-    <div class="modal" id="imageModal">
-        <span class="modal-close" id="modalClose">&times;</span>
-        <img id="modalImage" src="" alt="Imagen ampliada">
-    </div>
-
-    <footer>
-        <p>&copy; 2025 Joyago Games. Todos los derechos reservados.</p>
-        <p><a href="https://joyagogames.com/politicas_de_privacidad_joyagogames.html" target="_blank">Politica de Privacidad</a> | <a href="https://www.instagram.com/joyagogames/" id="instagramft" target="_blank">Instagram</a></p>
-    </footer>
-
-    <script>
-        const modal = document.getElementById("imageModal");
-        const modalImage = document.getElementById("modalImage");
-        const modalClose = document.getElementById("modalClose");
-        const galleryImages = document.querySelectorAll(".gallery img");
-
-        galleryImages.forEach(img => {
-            img.addEventListener("click", () => {
-                modal.style.display = "flex";
-                modalImage.src = img.src;
-            });
-        });
-
-        modalClose.addEventListener("click", () => {
-            modal.style.display = "none";
-        });
-
-        modal.addEventListener("click", (e) => {
-            if (e.target === modal) {
-                modal.style.display = "none";
-            }
-        });
-    </script>
+  </footer>
 </body>
 </html>
