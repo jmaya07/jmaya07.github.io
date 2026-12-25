@@ -16,6 +16,20 @@ addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // El tráiler: YouTube no se carga hasta que alguien lo pide
+  document.querySelectorAll('[data-video]').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const video = document.createElement('iframe');
+    video.src = `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&rel=0`;
+    video.title = 'Tráiler de Mapher Game 2.0';
+    video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    video.referrerPolicy = 'strict-origin-when-cross-origin';
+    video.allowFullscreen = true;
+    a.replaceWith(video);
+    video.focus();
+  }));
+
   const visor = document.querySelector('dialog');
   if (!visor) return;
   const grande = visor.querySelector('img');
