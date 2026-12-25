@@ -67,7 +67,14 @@ a { color: var(--azul); }
 .boton:active { transform: translateY(3px); }
 .boton.azul { background: var(--azul); }
 .boton.rojo { background: var(--rojo); }
-.insignia img { height: 92px; width: auto; margin: -8px; }
+/* Descarga: botón grande que late, con la insignia de Google Play dentro y sin retocar */
+.descarga { display: inline-flex; flex-direction: column; align-items: center; gap: .55rem; padding: .8rem 1.5rem .9rem; background: var(--amarillo); border: 4px solid var(--tinta); border-bottom-width: 10px; border-radius: 24px; text-decoration: none; animation: latido 1.8s ease-in-out infinite; }
+.banda .descarga span, .descarga span { display: flex; align-items: center; gap: .6rem; font: 400 1.6rem/1.2 var(--titulos); color: var(--tinta); white-space: nowrap; }
+.descarga span::before { content: ""; width: 1.15em; height: 1.15em; background: currentColor; clip-path: polygon(36% 0, 64% 0, 64% 38%, 88% 38%, 50% 76%, 12% 38%, 36% 38%, 36% 0, 0 100%, 0 86%, 100% 86%, 100% 100%, 0 100%, 36% 0); }
+.descarga img { height: 92px; width: auto; margin: -8px; }
+.descarga:hover, .descarga:focus-visible { animation: none; transform: translateY(-3px) scale(1.03); }
+.descarga:active { animation: none; transform: translateY(4px); }
+@keyframes latido { 0%, 60%, 100% { transform: scale(1); } 30% { transform: scale(1.055); } }
 
 /* Bandas de color */
 .banda { padding: clamp(3rem, 7vw, 5.5rem) 0; }
